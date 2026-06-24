@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open in YouTube App</title>
+  <meta name="robots" content="noindex">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 20px;
+      max-width: 520px;
+      margin: auto;
+      line-height: 1.4;
+    }
+    .button {
+      display: block;
+      background: #ff0000;
+      color: white;
+      text-decoration: none;
+      padding: 18px 22px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 24px auto;
+    }
+    .small {
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Watch this in the YouTube app</h1>
+  <p>Tap the button below so you can like, comment, and subscribe while signed in.</p>
+
+  <a id="openButton" class="button" href="https://www.youtube.com/watch?v=t1mmBQdWECo&t=259s">Open in YouTube App</a>
+
+  <p class="small">If the app does not open, tap the three dots in Instagram/TikTok and choose “Open in browser,” then tap Open.</p>
+
+  <script>
+    const isiOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const isAndroid = /Android/.test(navigator.userAgent);
+
+    const iosDeepLink = "youtube://www.youtube.com/watch?v=t1mmBQdWECo&t=259s";
+    const androidIntent = "intent://www.youtube.com/watch?v=t1mmBQdWECo&t=259s#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=https://www.youtube.com/watch?v=t1mmBQdWECo&t=259s;end";
+    const webFallback = "https://www.youtube.com/watch?v=t1mmBQdWECo&t=259s";
+
+    const button = document.getElementById("openButton");
+
+    if (isAndroid) {
+      button.href = androidIntent;
+    } else if (isiOS) {
+      button.href = iosDeepLink;
+    } else {
+      button.href = webFallback;
+    }
+
+    // Auto-attempt. Some in-app browsers block this, so the button is the reliable action.
+    setTimeout(function () {
+      if (isAndroid) {
+        window.location.href = androidIntent;
+      } else if (isiOS) {
+        window.location.href = iosDeepLink;
+      }
+    }, 500);
+  </script>
+</body>
+</html>
